@@ -1,0 +1,69 @@
+/* A small, self-contained celebration in the space below the News heading. */
+.news-section .section-title { margin-bottom: 0; }
+.milestone-card {
+  position: relative;
+  width: 100%;
+  max-width: 236px;
+  margin-top: 26px;
+  isolation: isolate;
+  border: 1px solid rgba(40, 88, 224, .18);
+  border-radius: 17px;
+  background: #fdfcf9;
+  box-shadow: 0 16px 36px -18px rgba(40, 70, 125, .28), 0 3px 9px rgba(16, 24, 39, .04);
+  animation: milestone-float 5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.milestone-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 16% 30%, rgba(88, 141, 255, .13), transparent 65%), radial-gradient(ellipse at 87% 80%, rgba(242, 183, 80, .15), transparent 60%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.milestone-card-link { display: block; overflow: hidden; border-radius: inherit; text-decoration: none; color: var(--ink); }
+.milestone-card-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+.milestone-window-bar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 68px 0 11px; border-bottom: 1px solid rgba(16, 24, 39, .07); background: rgba(255, 255, 255, .78); color: var(--ink-soft); font-size: 10px; letter-spacing: .015em; }
+.milestone-window-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.milestone-window-dots { display: flex; gap: 4px; }
+.milestone-window-dots i { width: 5px; height: 5px; border-radius: 50%; background: #e8a67e; }
+.milestone-window-dots i:nth-child(2) { background: #dfca7b; }
+.milestone-window-dots i:nth-child(3) { background: #8fbaa8; }
+.milestone-card-canvas { display: none; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.milestone-card[data-ready] .milestone-card-canvas { display: block; }
+.milestone-card-fallback { display: flex; align-items: center; flex-direction: column; justify-content: center; aspect-ratio: 4 / 3; gap: 5px; }
+.milestone-card-fallback strong { font-size: 58px; line-height: 1.15; letter-spacing: -.06em; }
+.milestone-card-fallback > span { font-size: 10px; color: #b45309; letter-spacing: .18em; }
+.milestone-static-dancer { width: 66px; height: 88px; background-image: url('../images/jinhui-celebration.png'); background-size: 400% 200%; background-position: 0 0; }
+.milestone-card[data-ready] .milestone-card-fallback { display: none; }
+.milestone-card-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-top: 1px solid rgba(16, 24, 39, .07); background: rgba(255, 255, 255, .82); color: #53617a; font-size: 10.5px; line-height: 1.45; transition: color .2s; }
+.milestone-card-link:hover .milestone-card-caption { color: var(--blue); }
+.milestone-caption-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.milestone-caption-arrow { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+.milestone-card-tools { position: absolute; top: 4px; right: 5px; display: flex; align-items: center; gap: 4px; }
+.milestone-slide-dots { display: flex; align-items: center; gap: 4px; padding: 0 3px; }
+.milestone-slide-dots[hidden] { display: none; }
+.milestone-slide-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(29, 54, 94, .22); cursor: pointer; transition: width .2s ease, background-color .2s ease; }
+.milestone-slide-dots button:hover { background: rgba(40, 88, 224, .55); }
+.milestone-slide-dots button[data-active="true"] { width: 16px; background: var(--blue); }
+.milestone-motion-toggle { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 7px; color: #61708a; background: transparent; cursor: pointer; font-family: var(--body); font-size: 13px; }
+.milestone-motion-toggle:hover, .milestone-motion-toggle:focus-visible { color: var(--blue); border-color: #ccdaf4; background: #f0f5ff; }
+.milestone-card[data-motion="running"] { animation-play-state: running; }
+.milestone-card[data-motion="paused"] { animation-play-state: paused; }
+.milestone-card:hover, .milestone-card:focus-within { animation-play-state: paused; }
+@keyframes milestone-float { 0%, 100% { transform: translateY(0) rotate(-.45deg); } 50% { transform: translateY(-5px) rotate(.25deg); } }
+@media (max-width: 900px) {
+  .news-section .section-title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 215px); column-gap: 24px; align-items: start; }
+  .news-section .section-title > .section-label, .news-section .section-title > h2 { grid-column: 1; }
+  .milestone-card { grid-column: 2; grid-row: 1 / 4; margin-top: 3px; justify-self: end; }
+}
+@media (max-width: 480px) {
+  .news-section .section-title { grid-template-columns: minmax(0, 1fr); }
+  .milestone-card { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 22px; max-width: 236px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .milestone-card { animation: none; }
+  .milestone-card-caption { transition: none; }
+}

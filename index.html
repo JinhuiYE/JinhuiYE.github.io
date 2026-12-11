@@ -10,9 +10,12 @@
     <meta property="og:image" content="assets/images/jinhui-ye.jpg">
     <title>Jinhui Ye · Embodied Intelligence</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/images/jinhui-celebration-toss.webp">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/celebration.css">
     <script src="assets/js/script.js" defer></script>
     <script src="assets/js/publication-metrics.js" type="module"></script>
+    <script src="assets/js/celebration.js" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -162,9 +165,25 @@
         <div class="section-title">
           <p class="section-label">Latest updates</p>
           <h2 id="news-title">News</h2>
+          <div class="milestone-card" data-celebration>
+            <a class="milestone-card-link" href="events/1000-citations/" aria-label="Celebrate 1,000 citations with Jinhui. View the milestone story.">
+              <span class="milestone-window-bar" aria-hidden="true"><span class="milestone-window-dots"><i></i><i></i><i></i></span><span class="milestone-window-title" data-card-title>1,000 Citations</span></span>
+              <canvas class="milestone-card-canvas" width="640" height="480" aria-hidden="true"></canvas>
+              <span class="milestone-card-fallback"><strong>1,000</strong><span>CITATIONS</span><span class="milestone-static-dancer" aria-hidden="true"></span></span>
+              <span class="milestone-card-caption"><span class="milestone-caption-text" data-card-caption>A milestone, made together</span> <span class="milestone-caption-arrow" aria-hidden="true">↗</span></span>
+            </a>
+            <div class="milestone-card-tools">
+              <div class="milestone-slide-dots" role="group" aria-label="Switch highlight" hidden>
+                <button type="button" data-slide-index="0" data-active="true" aria-pressed="true" aria-label="Show 1,000 citations" title="1,000 Citations"></button>
+                <button type="button" data-slide-index="1" data-active="false" aria-pressed="false" aria-label="Show academic dream" title="实现学术梦想"></button>
+              </div>
+              <button class="milestone-motion-toggle" type="button" aria-label="Pause celebration animation" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span></button>
+            </div>
+          </div>
         </div>
         <div class="news-feed">
           <div class="news-list" id="news-list" tabindex="0" role="region" aria-label="News archive, scroll for older updates">
+            <article><time datetime="2026-12-10">2026.12</time><p>Celebrating <strong>1,000 citations</strong>. A little milestone, and a big thank-you to my collaborators, advisors, and readers.</p><a href="events/1000-citations/">Celebrate ↗</a></article>
             <article><time datetime="2026-09">2026.09</time><p><strong>StarVLA-α</strong> at ECCV 2026.</p><a href="#paper-starvla-alpha">Paper ↓</a></article>
             <article><time datetime="2026-05">2026.05</time><p><strong>Qwen-VLA</strong> technical report released.</p><a href="https://arxiv.org/abs/2605.30280" target="_blank" rel="noreferrer">Read ↗</a></article>
             <article><time datetime="2026-04">2026.04</time><p><strong>ST4VLA</strong> at ICLR 2026; the <strong>StarVLA</strong> infrastructure report is now on arXiv.</p><a href="#paper-st4vla">Papers ↓</a></article>
